@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GetHelpMedium | Interactive Charity</title>
+    <style>
+        :root {
+            --red: #c0392b;
+            --gold: #d4a017;
+            --cream: #f5efe6;
+            --dark: #0e0a06;
+            --brown: #2a1a0e;
+        }
+
+        /* 1. SMOOTH SCROLLING */
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--cream);
+            margin: 0;
+        }
+
+        /* 2. STICKY INTERACTIVE NAV */
+        header {
+            background-color: rgba(42, 26, 14, 0.95);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--gold); border-bottom: 2px solid var(--gold); }
+
+        /* 3. HERO WITH GRADIENT OVERLAY */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(14,10,6,0.8), rgba(14,10,6,0.8)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1000');
+            background-size: cover;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        .hero h2 { font-size: 50px; color: var(--gold); margin-bottom: 10px; }
+
+        /* 4. INTERACTIVE BUTTONS */
+        .btn {
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 15px 35px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 50px; /* Rounded pill shape */
+            font-weight: bold;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(212, 160, 23, 0.4);
+        }
+
+        /* 5. IMPACT COUNTER */
+        .impact-bar {
+            background: var(--gold);
+            color: var(--dark);
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        /* 6. HOVER CARDS */
+        .container { width: 90%; max-width: 1100px; margin: auto; padding: 50px 0; }
+
+        .row { display: flex; flex-wrap: wrap; gap: 20px; }
+
+        .card {
+            background-color: var(--brown);
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            background-color: #3d2615;
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        /* 7. QUICK TOGGLE (INTERACTIVE ELEMENT) */
+        .toggle-box {
+            background: var(--brown);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* 8. ORGAN REGISTRY (RED ALERT STYLE) */
+        .organ-banner {
+            background-color: var(--red);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 50px 0;
+            transition: 0.5s;
+        }
+        .organ-banner:hover { filter: brightness(1.2); }
+
+        /* 9. SIMPLE FORM */
+        form { background: var(--brown); padding: 40px; border-radius: 20px; }
+        input, select, textarea {
+            width: 100%; padding: 15px; margin: 10px 0;
+            background: var(--dark); color: white; border: 1px solid #444; border-radius: 8px;
+        }
+        input:focus { border-color: var(--gold); outline: none; }
+
+        footer { text-align: center; padding: 40px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 style="color: var(--gold); margin-bottom: 10px;">GetHelpMedium</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#impact">Our Impact</a>
+            <a href="#donate">Give Help</a>
+            <a href="#organ">Organ Registry</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h2>Your Help Matters.</h2>
+        <p>A student-led initiative from NSS, Kathmandu to fight poverty and illness.</p>
+        <a href="#contact" class="btn">Get Started</a>
+    </div>
+
+    <!-- Interactive Counter -->
+    <div class="impact-bar" id="impact">
+        <div class="stat">❤️ <span id="count1">0</span> Lives Saved</div>
+        <div class="stat">🍲 <span id="count2">0</span> Meals Served</div>
+        <div class="stat">👕 <span id="count3">0</span> Clothes Donated</div>
+    </div>
+
+    <div class="container">
+        
+        <h2 style="text-align: center; color: var(--gold);" id="donate">How You Can Help</h2>
+        <div class="row">
+            <div class="card">
+                <span style="font-size: 40px;">💸</span>
+                <h3>Donate Money</h3>
+                <p>Help pay for life-saving surgeries and medicines.</p>
+                <button class="btn" onclick="alert('Payment Gateway coming soon! Please use the contact form.')">Donate</button>
+            </div>
+            <div class="card">
+                <span style="font-size: 40px;">🍎</span>
+                <h3>Food Surplus</h3>
+                <p>We collect extra food and give it to local shelters.</p>
+                <button class="btn" onclick="alert('Drop-off point: Lainchaur Hub')">View Hub</button>
+            </div>
+            <div class="card">
+                <span style="font-size: 40px;">🏥</span>
+                <h3>Medical Aid</h3>
+                <p>Register as a volunteer or a medical transport driver.</p>
+                <button class="btn" onclick="location.href='#contact'">Join Us</button>
+            </div>
+        </div>
+
+        <!-- Organ Banner -->
+        <div class="organ-banner" id="organ">
+            <h2 style="color: white;">Organ Donation Registry</h2>
+            <p>One donor can save up to eight lives. Register your intent today.</p>
+            <button class="btn" style="background: white;" onclick="prompt('Enter your Blood Type to start registration:')">Register as Donor</button>
+        </div>
+
+        <!-- Interactive Contact Section, leave it as i've made -->
+        <div id="contact">
+            <h2 style="text-align: center; color: var(--gold);">Send a Request</h2>
+            <form id="mainForm">
+                <input type="text" placeholder="Your Full Name" required>
+                <select id="service">
+                    <option value="none">What do you need?</option>
+                    <option value="food">I need Food/Shelter</option>
+                    <option value="finance">I need Financial Help</option>
+                    <option value="donor">I want to be a Donor</option>
+                </select>
+                <textarea rows="4" placeholder="How can we help you today?"></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Submit Form</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><b>GetHelpMedium</b> | National School of Sciences, Lainchaur</p>
+        <p>Group G: Rijan, Aasish, Regan, Saugat, Saksham</p>
+    </footer>
+
+    <script>
+        // 1. ANIMATED COUNTER LOGIC, kei nagara hya
+        function animateValue(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let range = end - start;
+            let current = start;
+            let increment = end > start ? 1 : -1;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            let timer = setInterval(function() {
+                current += increment;
+                obj.innerHTML = current;
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        // Start counters when page loads so dont do anything here, handled by RIjan, kei nagara
+        window.onload = function() {
+            animateValue("count1", 0, 150, 2000);
+            animateValue("count2", 0, 850, 2000);
+            animateValue("count3", 0, 420, 2000);
+        };
+
+        // 2. FORM SUBMISSION INTERACTION
+        document.getElementById('mainForm').onsubmit = function(e) {
+            e.preventDefault();
+            const service = document.getElementById('service').value;
+            alert("Form Submitted! We will contact you regarding: " + service);
+            this.reset();
+        };
+    </script>
+
+</body>
+</html>
